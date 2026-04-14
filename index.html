@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apple Remote – Web Bluetooth</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Apple Remote</h1>
+      <p class="subtitle">Web Bluetooth HID Listener</p>
+    </header>
+
+    <section id="status-section">
+      <div id="status" class="status disconnected">
+        <span class="status-dot"></span>
+        <span id="status-text">Disconnected</span>
+      </div>
+      <div id="device-info" class="device-info hidden">
+        <span id="device-name"></span>
+        <span id="battery-level"></span>
+      </div>
+    </section>
+
+    <section id="connect-section">
+      <button id="connect-btn" class="btn btn-primary">Connect Remote</button>
+      <button id="disconnect-btn" class="btn btn-secondary hidden">Disconnect</button>
+    </section>
+
+    <section id="remote-display" class="hidden">
+      <div class="remote-body">
+        <div class="touch-surface" id="touch-surface">
+          <div class="touch-indicator" id="touch-indicator"></div>
+          <div class="touch-labels">
+            <span class="label up">▲</span>
+            <span class="label right">▶</span>
+            <span class="label down">▼</span>
+            <span class="label left">◀</span>
+            <span class="label center">●</span>
+          </div>
+        </div>
+        <div class="button-row">
+          <div class="hw-btn" id="btn-menu" data-label="Menu"></div>
+          <div class="hw-btn" id="btn-playpause" data-label="Play/Pause"></div>
+        </div>
+        <div class="button-row">
+          <div class="hw-btn small" id="btn-volup" data-label="Vol +"></div>
+          <div class="hw-btn small" id="btn-voldown" data-label="Vol −"></div>
+        </div>
+        <div class="button-row">
+          <div class="hw-btn" id="btn-siri" data-label="Siri"></div>
+          <div class="hw-btn" id="btn-home" data-label="Home"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="last-action">
+      <div class="action-display">
+        <span class="action-label">Last action</span>
+        <span id="action-text" class="action-text">—</span>
+      </div>
+    </section>
+
+    <section id="event-log-section">
+      <h2>Event Log</h2>
+      <div id="event-log" class="event-log">
+        <div class="log-entry info">Ready. Press "Connect Remote" to begin.</div>
+      </div>
+      <button id="clear-log" class="btn btn-small">Clear Log</button>
+    </section>
+
+    <details class="setup-help">
+      <summary>Setup &amp; Troubleshooting</summary>
+      <div class="help-content">
+        <h3>Requirements</h3>
+        <ul>
+          <li>Chrome 85+ or Edge 85+ (Web Bluetooth required)</li>
+          <li>Apple Siri Remote (4th gen Apple TV or newer)</li>
+          <li>HTTPS or localhost</li>
+        </ul>
+        <h3>Chrome HID Blocklist</h3>
+        <p>Chrome blocks the HID service (0x1812) by default. To use this app you must disable the blocklist:</p>
+        <ol>
+          <li>
+            <strong>Option A – Chrome flag:</strong><br>
+            Navigate to <code>chrome://flags/#enable-web-bluetooth-new-permissions-backend</code> and enable it.
+          </li>
+          <li>
+            <strong>Option B – Launch flag:</strong><br>
+            <code>open -a "Google Chrome" --args --disable-web-bluetooth-blocklist</code>
+          </li>
+        </ol>
+        <h3>Pairing</h3>
+        <p>The remote does not need to be pre-paired. The browser's Bluetooth picker will show nearby devices. Hold <strong>Menu + Volume Up</strong> for 5 seconds to put the Siri Remote into pairing mode.</p>
+      </div>
+    </details>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
